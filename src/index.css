@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-bg: #c5bcaf;
+  --color-brand-card: #1a1a1a;
+  --color-brand-sidebar: #0a0a0a;
+  --color-brand-border: #2a2a2a;
+  --color-brand-text: #ffffff;
+  --color-brand-text-dim: #888888;
+  
+  /* Gold/Amber Accents from Image */
+  --color-neon-pink: #ff4d4d;
+  --color-neon-cyan: #d4af37;
+  --color-neon-purple: #c5a059;
+  --color-neon-orange: #ff9f0a;
+  --color-neon-green: #4caf50;
+  
+  --shadow-neon-cyan: 0 0 15px rgba(212, 175, 55, 0.2);
+  --shadow-neon-pink: 0 0 15px rgba(255, 77, 77, 0.2);
+  
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  body {
+    @apply bg-brand-bg text-brand-text antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
+
+.glass-card {
+  @apply bg-brand-card border border-brand-border rounded-xl overflow-hidden;
+  backdrop-filter: blur(10px);
+}
+
+.neon-border-cyan {
+  @apply border-neon-cyan/50 shadow-[0_0_15px_rgba(0,242,255,0.1)];
+}
+
+.neon-text-cyan {
+  @apply text-neon-cyan shadow-[0_0_10px_rgba(0,242,255,0.5)];
+}
+
+/* Custom scrollbar for dark theme */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-brand-bg;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-brand-border rounded-full hover:bg-brand-text-dim/50 transition-colors;
+}
